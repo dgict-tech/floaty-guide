@@ -1,0 +1,15 @@
+{
+  "name": "sdk",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/widget.js",
+  "scripts": {
+    "build": "node build.js",
+    "build:watch": "node build.js --watch",
+    "build:analyze": "node build.js --analyze"
+  },
+  "devDependencies": {
+    "esbuild": "^0.19.12",
+    "tsconfig": "workspace:*"
+  }
+}

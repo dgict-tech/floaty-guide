@@ -1,0 +1,153 @@
+{
+  "version": "1.0.0",
+  "release_date": "2024-01-15",
+  "assets": {
+    "widget": {
+      "files": {
+        "latest": {
+          "js": "https://cdn.floatyguide.com/widget.js",
+          "js_map": "https://cdn.floatyguide.com/widget.js.map",
+          "minified": "https://cdn.floatyguide.com/widget.min.js",
+          "minified_map": "https://cdn.floatyguide.com/widget.min.js.map"
+        },
+        "v1.0.0": {
+          "js": "https://cdn.floatyguide.com/widget-v1.0.0.js",
+          "js_map": "https://cdn.floatyguide.com/widget-v1.0.0.js.map",
+          "minified": "https://cdn.floatyguide.com/widget-v1.0.0.min.js",
+          "minified_map": "https://cdn.floatyguide.com/widget-v1.0.0.min.js.map"
+        }
+      },
+      "sizes": {
+        "javascript": {
+          "unminified": "45 KB",
+          "minified": "28 KB",
+          "gzipped": "9.5 KB",
+          "brotli": "7.8 KB"
+        }
+      },
+      "checksum": {
+        "sha256": "7e3d5f9b2a4c8d1e6f3g9h2i5j8k1l4m7n0p3q6r9s2t5u8v1w4x7y0z3"
+      }
+    }
+  },
+  "features": {
+    "javascript": [
+      "Guide initialization",
+      "Shadow DOM rendering",
+      "Element highlighting",
+      "60fps animations",
+      "Event tracking and batching",
+      "Session management",
+      "Error handling"
+    ]
+  },
+  "browsers": {
+    "supported": [
+      "Chrome 90+",
+      "Firefox 88+",
+      "Safari 14+",
+      "Edge 90+",
+      "Opera 76+"
+    ],
+    "unsupported": ["IE 11 and earlier", "Safari < 14", "Firefox < 88"]
+  },
+  "dependencies": [],
+  "polyfills_required": [
+    "Fetch API (for IE11, use polyfill)",
+    "Promise (for IE11, use polyfill)"
+  ],
+  "api_endpoints": {
+    "guide_config": {
+      "method": "GET",
+      "path": "/api/sdk/{projectId}",
+      "rate_limit": "1000 requests per minute",
+      "cache": "24 hours"
+    },
+    "analytics_ingest": {
+      "method": "POST",
+      "path": "/api/analytics/ingest",
+      "rate_limit": "10000 requests per minute",
+      "batch_size": "1-100 events per request"
+    }
+  },
+  "analytics_events": {
+    "guide_impression": {
+      "name": "guide:impression",
+      "description": "Widget shown to user",
+      "payload": {
+        "projectId": "string",
+        "sessionId": "string",
+        "url": "string",
+        "timestamp": "ISO 8601"
+      }
+    },
+    "trigger_activated": {
+      "name": "trigger:activated",
+      "description": "Guide trigger was activated",
+      "payload": {
+        "triggerType": "scroll-percentage|time-delay|element-click",
+        "value": "string"
+      }
+    },
+    "step_shown": {
+      "name": "step:shown",
+      "description": "Guide step displayed to user",
+      "payload": {
+        "stepId": "string",
+        "step": "number"
+      }
+    },
+    "step_completed": {
+      "name": "step:completed",
+      "description": "User completed a step",
+      "payload": {
+        "stepId": "string",
+        "step": "number"
+      }
+    },
+    "guide_completed": {
+      "name": "guide:completed",
+      "description": "User finished entire guide",
+      "payload": {
+        "duration_seconds": "number"
+      }
+    }
+  },
+  "configuration": {
+    "api_url": "https://api.floatyguide.com",
+    "cdn_url": "https://cdn.floatyguide.com",
+    "analytics_batch_size": 50,
+    "analytics_batch_interval_ms": 30000,
+    "guide_cache_ttl_hours": 24,
+    "request_timeout_ms": 10000,
+    "max_retries": 3,
+    "retry_delay_ms": 1000
+  },
+  "release_notes": {
+    "v1.0.0": {
+      "date": "2024-01-15",
+      "features": [
+        "Initial release",
+        "Shadow DOM rendering",
+        "Element targeting and highlighting",
+        "Multiple trigger types",
+        "60fps animations",
+        "Event tracking",
+        "Analytics batching",
+        "TypeScript support"
+      ],
+      "improvements": [
+        "Optimized for <100KB bundle size",
+        "Automatic token refresh on API",
+        "Resilient event queue with retry logic"
+      ],
+      "breaking_changes": []
+    }
+  },
+  "recommendations": {
+    "initialization": "Initialize FloatyGuide.init() as early as possible after DOM is ready",
+    "placement": "Add script tag right before closing </body> tag",
+    "versioning": "Use versioned URLs in production (widget-v1.0.0.js)",
+    "error_handling": "Check browser console for errors with debug: true"
+  }
+}

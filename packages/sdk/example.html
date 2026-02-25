@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloatyGuide Integration Example</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0066FF 0%, #667EEA 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 40px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      font-size: 24px;
+      color: #1F2937;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #E5E7EB;
+    }
+
+    section p {
+      color: #6B7280;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .feature-card {
+      background: #F9FAFB;
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #0066FF;
+    }
+
+    .feature-card h3 {
+      color: #1F2937;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    code {
+      background: #F3F4F6;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      color: #DC2626;
+    }
+
+    pre {
+      background: #1F2937;
+      color: #E5E7EB;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, #0066FF 0%, #667EEA 100%);
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+    }
+
+    .footer {
+      background: #F9FAFB;
+      padding: 20px 40px;
+      text-align: center;
+      color: #6B7280;
+      border-top: 1px solid #E5E7EB;
+    }
+
+    .info-box {
+      background: #EFF6FF;
+      border-left: 4px solid #0066FF;
+      padding: 16px;
+      border-radius: 6px;
+      margin: 20px 0;
+    }
+
+    .info-box strong {
+      color: #0066FF;
+    }
+
+    @media (max-width: 640px) {
+      .content {
+        padding: 20px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      section h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎬 FloatyGuide</h1>
+      <p>Intelligent, Interactive Guides for Your Website</p>
+    </div>
+
+    <div class="content">
+      <section>
+        <h2>Welcome to FloatyGuide</h2>
+        <p>FloatyGuide is an interactive guide system that helps users navigate your website with animated, contextual help. Our widget floats on the page and guides users through key features with smooth animations and helpful explanations.</p>
+        
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>⚡ Lightweight</h3>
+            <p>Only 15KB gzipped, no dependencies required</p>
+          </div>
+          <div class="feature-card">
+            <h3>🎯 Smart Triggers</h3>
+            <p>Activate guides on scroll, time delay, or clicks</p>
+          </div>
+          <div class="feature-card">
+            <h3>📊 Analytics</h3>
+            <p>Track user engagement and guide effectiveness</p>
+          </div>
+          <div class="feature-card">
+            <h3>🌐 Isolated</h3>
+            <p>Shadow DOM prevents CSS conflicts</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Quick Start</h2>
+        <p>Getting FloatyGuide running on your website takes just 2 steps:</p>
+
+        <h3 style="color: #374151; margin-top: 20px; margin-bottom: 12px;">Step 1: Add the Script</h3>
+        <p>Include this line in your website's HTML, just before the closing <code>&lt;/body&gt;</code> tag:</p>
+        <pre>&lt;script src="https://cdn.floatyguide.com/widget.js"&gt;&lt;/script&gt;</pre>
+
+        <h3 style="color: #374151; margin-top: 20px; margin-bottom: 12px;">Step 2: Initialize</h3>
+        <p>Add this JavaScript snippet after the script tag:</p>
+        <pre>FloatyGuide.init({
+  projectId: 'your-project-id',
+  character: '👋',
+  debug: false
+});</pre>
+
+        <div class="info-box">
+          <strong>💡 Tip:</strong> Find your Project ID in the FloatyGuide dashboard under Settings → API Keys
+        </div>
+      </section>
+
+      <section>
+        <h2>Create Guides</h2>
+        <p>Use the FloatyGuide dashboard to:</p>
+        <ul style="margin-left: 20px; color: #6B7280; line-height: 1.8;">
+          <li><strong>Design steps</strong> - Add titles, content, and highlight elements on your page</li>
+          <li><strong>Set triggers</strong> - Choose when guides activate (scroll %, time delay, element click)</li>
+          <li><strong>Customize appearance</strong> - Pick emojis, animations, and colors</li>
+          <li><strong>Track analytics</strong> - See which guides drive the most engagement</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Example Guide Configuration</h2>
+        <p>In the dashboard, create a guide with multiple steps:</p>
+        <pre>{
+  "title": "Getting Started",
+  "character": "👋",
+  "steps": [
+    {
+      "title": "Create a Project",
+      "content": "Click the + button to create a new project",
+      "target": ".btn-create-project"
+    },
+    {
+      "title": "Add a Guide",
+      "content": "Go to the Guides tab to create interactive walkthroughs",
+      "target": ".tab-guides"
+    }
+  ],
+  "triggers": [
+    {
+      "type": "time-delay",
+      "value": "5000"
+    }
+  ]
+}</pre>
+      </section>
+
+      <section>
+        <h2>Event Tracking</h2>
+        <p>FloatyGuide automatically tracks user interactions:</p>
+        <ul style="margin-left: 20px; color: #6B7280; line-height: 1.8;">
+          <li><code>guide:impression</code> - Widget was shown</li>
+          <li><code>trigger:activated</code> - Guide trigger was activated</li>
+          <li><code>step:shown</code> - User saw a step</li>
+          <li><code>step:completed</code> - User completed a step</li>
+          <li><code>guide:completed</code> - User finished the entire guide</li>
+        </ul>
+        <p style="margin-top: 12px;">All events are automatically sent to our analytics backend and available in your dashboard.</p>
+      </section>
+
+      <section>
+        <h2>Best Practices</h2>
+        <ul style="margin-left: 20px; color: #6B7280; line-height: 1.8;">
+          <li><strong>Keep guides short</strong> - 3-5 steps per guide is optimal</li>
+          <li><strong>Use clear language</strong> - Write for your actual users</li>
+          <li><strong>Test on mobile</strong> - Guides should work on all devices</li>
+          <li><strong>Monitor analytics</strong> - Use data to improve guides</li>
+          <li><strong>Update regularly</strong> - Keep guides fresh when UI changes</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Need Help?</h2>
+        <p>Check out the full documentation or contact our support team:</p>
+        <ul style="margin-left: 20px; color: #6B7280; line-height: 1.8;">
+          <li>📖 <a href="https://docs.floatyguide.com" style="color: #0066FF; text-decoration: none;">Full Documentation</a></li>
+          <li>💬 <a href="https://discord.gg/floatyguide" style="color: #0066FF; text-decoration: none;">Discord Community</a></li>
+          <li>📧 <a href="mailto:support@floatyguide.com" style="color: #0066FF; text-decoration: none;">Email Support</a></li>
+        </ul>
+      </section>
+
+      <button class="cta-button">Get Started Free →</button>
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2024 FloatyGuide. Built by developers, for developers.</p>
+    </div>
+  </div>
+
+  <!-- FloatyGuide SDK: Uncomment to test locally -->
+  <!-- <script src="http://localhost:8000/dist/widget.js"></script>
+  <script>
+    FloatyGuide.init({
+      projectId: 'demo_project',
+      character: '🎬',
+      debug: true
+    });
+  </script> -->
+</body>
+</html>

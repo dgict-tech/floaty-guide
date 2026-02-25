@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply transition-colors duration-200;
+}
+
+body {
+  @apply bg-light text-dark;
+}
+
+.container {
+  @apply max-w-6xl mx-auto px-4;
+}
+
+/* Animations */
+@keyframes gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.gradient-animate {
+  background-size: 200% 200%;
+  animation: gradient 15s ease infinite;
+}
+
+/* Glass morphism */
+.glass {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 rounded-lg;
+}
+
+/* Glassmorphism hover effect */
+.glass-hover {
+  @apply glass transition-all duration-300 hover:bg-white/90 hover:border-white/40;
+}
